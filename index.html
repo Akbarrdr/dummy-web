@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Monitoring Suhu & Kelembapan (Dummy)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial; text-align: center; background: #f2f2f2; }
+h1 { color: #333; }
+canvas { background: #fff; border: 1px solid #ccc; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Monitoring Suhu & Kelembapan (Dummy)</h1>
+<canvas id="tempChart" width="800" height="400"></canvas>
+<canvas id="humChart" width="800" height="400"></canvas>
+
+<script>
+const tempCtx = document.getElementById('tempChart').getContext('2d');
+const humCtx = document.getElementById('humChart').getContext('2d');
+
+const tempChart = new Chart(tempCtx, {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'Suhu (°C)', data: [], borderColor: 'red', fill: false }] },
+    options: { scales: { x: { title: { display: true, text: 'Waktu' } }, y: { title: { display: true, text: '°C' } } } }
+});
+
+const humChart = new Chart(humCtx, {
+    type: 'line',
+    data: { labels: [], datasets: [{ label: 'Kelembapan (%)', data: [], borderColor: 'blue', fill: false }] },
+    options: { scales: { x: { title: { display: true, text: 'Waktu' } }, y: { title: { display: true, text: '%' } } } }
+});
+
+// Fungsi generate dummy data
+function generateDummyData(points = 30) {
+    const temp = [];
+    const hum = [];
+    const labels = [];
+    for(let i=1; i<=points; i++) {
+        temp.push(Math.floor(Math.random() * 10) + 25); // 25-34°C
+        hum.push(Math.floor(Math.random() * 20) + 50);  // 50-69%
+        labels.push(i);
+    }
+    return { temp, hum, labels };
+}
+
+function updateChart() {
+    const data = generateDummyData();
+
+    tempChart.data.labels = data.labels;
+    tempChart.data.datasets[0].data = data.temp;
+
+    humChart.data.labels = data.labels;
+    humChart.data.datasets[0].data = data.hum;
+
+    tempChart.update();
+    humChart.update();
+}
+
+// Update setiap 2 detik
+setInterval(updateChart, 2000);
+updateChart();
+</script>
+
+</body>
+</html>
